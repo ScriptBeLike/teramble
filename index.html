@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teramble - The Gambler's Strategy Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+        .card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 1rem;
+        }
+        .input-field {
+            background-color: #0f172a;
+            border: 1px solid #475569;
+            color: white;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-extrabold mb-4 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+                TERAMBLE
+            </h1>
+            <p class="text-gray-400 text-lg">The #1 Discord Method: Master the Double or Nothing</p>
+        </header>
+
+        <!-- The Method Section -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="card p-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    <span class="mr-2">💎</span> The Strategy
+                </h2>
+                <p class="text-gray-300 mb-4 leading-relaxed">
+                    The <span class="text-blue-400 font-semibold">Double or Nothing</span> method (also known as the Martingale) is the most efficient way to recover losses and secure a win in 50/50 games.
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <span class="text-green-400 mr-2">✔</span>
+                        <span>Start with a decent base (e.g., 200).</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-400 mr-2">✔</span>
+                        <span>Pick <span class="italic">one</span> loyal color and stick to it.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-400 mr-2">✔</span>
+                        <span>Double your bet every single time you lose.</span>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-400 mr-2">✔</span>
+                        <span>One single win recovers all previous losses + profit.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card p-6 flex flex-col justify-center">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-blue-400 mb-2">50% Odds</div>
+                    <p class="text-gray-400">Mathematically, every bet reduces the overall chance of a total loss streak. Consistency is your best friend.</p>
+                </div>
+                <div class="mt-8 p-4 bg-blue-900/30 rounded-lg border border-blue-500/30">
+                    <p class="text-sm italic text-blue-200 text-center">
+                        "If you lose, you don't quit. You double down. The win is inevitable if you have the balance."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculator Section -->
+        <div class="card p-8 mb-12">
+            <h2 class="text-2xl font-bold mb-6">Betting Escalation Calculator</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Initial Starting Bet</label>
+                    <input type="number" id="startBet" value="200" class="input-field" oninput="calculate()">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-2">Number of Losses in a Row</label>
+                    <input type="number" id="streak" value="5" max="15" min="1" class="input-field" oninput="calculate()">
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="border-b border-gray-700">
+                            <th class="py-3 px-4 font-semibold text-gray-400">Round</th>
+                            <th class="py-3 px-4 font-semibold text-gray-400">Current Bet</th>
+                            <th class="py-3 px-4 font-semibold text-gray-400">Total Invested</th>
+                            <th class="py-3 px-4 font-semibold text-gray-400">Profit on Win</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calcBody">
+                        <!-- Rows generated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="text-center text-gray-500 text-sm pb-12">
+            <p>Always gamble responsibly. This page is for strategy visualization purposes.</p>
+        </footer>
+    </div>
+
+    <script>
+        function calculate() {
+            const startBet = parseFloat(document.getElementById('startBet').value) || 0;
+            const streak = parseInt(document.getElementById('streak').value) || 0;
+            const tbody = document.getElementById('calcBody');
+            
+            tbody.innerHTML = '';
+            let totalInvested = 0;
+
+            for (let i = 1; i <= streak; i++) {
+                const currentBet = startBet * Math.pow(2, i - 1);
+                totalInvested += currentBet;
+                const profitOnWin = (currentBet * 2) - totalInvested;
+
+                const row = document.createElement('tr');
+                row.className = "border-b border-gray-800 hover:bg-white/5 transition-colors";
+                row.innerHTML = `
+                    <td class="py-4 px-4 text-gray-400">#${i}</td>
+                    <td class="py-4 px-4 font-mono font-bold text-blue-300">${currentBet.toLocaleString()}</td>
+                    <td class="py-4 px-4 font-mono text-red-400">${totalInvested.toLocaleString()}</td>
+                    <td class="py-4 px-4 font-mono font-bold text-green-400">+${profitOnWin.toLocaleString()}</td>
+                `;
+                tbody.appendChild(row);
+            }
+        }
+
+        // Initialize
+        window.onload = calculate;
+    </script>
+</body>
+</html>
